@@ -46,3 +46,14 @@ Ex : MultivaluedMap<String, String> params =
  String stateCode = params.getFirst("stateCode");
 
 References : http://www.logicbig.com/tutorials/java-ee-tutorial/jax-rs/using-query-param/
+
+Regex in Path : 
+
+@Path("fixedPart/{variable: regex}")
+
+Ex : 
+@GET
+    @Path("{orderId:\\d{3,5}}") -- Order Id length 3 to 5 
+    public String getOrders(@PathParam("orderId") String orderId) {
+        return "orderId: " + orderId;
+    }
