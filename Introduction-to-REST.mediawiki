@@ -57,3 +57,16 @@ Ex :
     public String getOrders(@PathParam("orderId") String orderId) {
         return "orderId: " + orderId;
     }
+
+Response.ResponseBuilder - provide additional metadata with a response and allows a resource method to have control over the return status code sent to the consumer and to specify HTTP message headers, cache control directives and cookies in the response.
+
+Ex : 
+
+@GET
+    @Path("{orderId:\\d+}/items/{itemId:[a-z]\\d{2,3}}")
+    public Response getOrderItemByItemId(@PathParam("orderId") String orderId,
+                                         @PathParam("itemId") String itemId) {
+        return Response.status(Response.Status.OK)
+                .entity("order id: " + orderId + " and item id: " + itemId)
+                .build();
+    }
