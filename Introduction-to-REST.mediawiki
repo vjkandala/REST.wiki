@@ -70,3 +70,11 @@ Ex :
                 .entity("order id: " + orderId + " and item id: " + itemId)
                 .build();
     }
+
+Returning XML Response : 
+
+Annotate the class with @XmlRootElement.
+The class must have a no argument public constructor.
+We have to provide all getters and setters as by default JAXB uses them for object to XML transformation. If we want fields to be used for transformation, we have to annotate our class with @XmlAccessorType(XmlAccessType.FIELD) as well
+
+References : http://www.logicbig.com/tutorials/java-ee-tutorial/jax-rs/xml-response/
