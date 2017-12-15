@@ -10,3 +10,26 @@ REST - Representational State Transfer :
  * REST over HTTP is simpler than SOAP. SOAP(Simple Object Access Protocol) is based on RPC (remote procedure call)    architecture style. The SOAP client uses the WSDL file of the service to convert the RPC operations into methods.
 
 References : http://www.logicbig.com/tutorials/java-ee-tutorial/jax-rs/getting-started-with-jax-rs/
+
+Basic Annotations : 
+
+@ApplicationPath - serves as the base URI for all resources
+
+@Path - Defined on the resources and Identifies the URI path that a resource class or class method will serve requests.
+
+@PathParam - extract the value of a URI variables - http://example.com/api/orders/{orderId}
+
+References : http://www.logicbig.com/tutorials/java-ee-tutorial/jax-rs/path-annotion-resource-mapping/
+
+@QueryParam - filter the output by specifying some optional parameter. Ex : http://example.com/api/orders?stateCode=TX
+
+@Path("/orders")
+public class OrderService {
+
+    @GET
+    public String getOrders(@QueryParam("stateCode") String stateCode) {
+        return stateCode != null ? getOrdersByState(stateCode)
+                                  : getAllOrders();
+    }
+}
+
