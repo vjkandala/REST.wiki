@@ -1,0 +1,12 @@
+
+REST - Representational State Transfer :
+
+ * Each and every resource is mapped to a unique URI, where a resource could be a web-page, file, image, video.
+
+ * Communication can be achieved via json/ xml
+
+ * We can create, modify and delete the resources via standard HTTP verbs. i.e. GET, POST, PUT, DELETE.
+
+ * REST over HTTP is simpler than SOAP. SOAP(Simple Object Access Protocol) is based on RPC (remote procedure call)    architecture style. The SOAP client uses the WSDL file of the service to convert the RPC operations into methods.
+
+References : http://www.logicbig.com/tutorials/java-ee-tutorial/jax-rs/getting-started-with-jax-rs/
