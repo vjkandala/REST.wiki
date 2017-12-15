@@ -33,3 +33,16 @@ public class OrderService {
     }
 }
 
+@DefaultValue - Specify Default Value with @QueryParam.
+
+Ex : @DefaultValue("1")
+     @QueryParam("pageStart")
+     int pageStart,
+
+@Context URIInfo - Alternative to @QueryParam and many convenient methods to get URI information
+
+Ex : MultivaluedMap<String, String> params =
+                uriInfo.getQueryParameters();
+ String stateCode = params.getFirst("stateCode");
+
+References : http://www.logicbig.com/tutorials/java-ee-tutorial/jax-rs/using-query-param/
